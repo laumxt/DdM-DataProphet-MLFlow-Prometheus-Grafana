@@ -43,6 +43,26 @@ services:
     depends_on:
       - prometheus
 
+  airflow:
+    image: apache/airflow:2.10.5-python3.12
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      _PIP_ADDITIONAL_REQUIREMENTS: "mlflow==3.18.0"
+    volumes:
+      - ./dataprophet/dags:/opt/airflow/dags
+      - ./dataprophet:/app
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/plugins:/opt/airflow/plugins
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
 volumes:
   mlflow_data:
   prometheus_data:
