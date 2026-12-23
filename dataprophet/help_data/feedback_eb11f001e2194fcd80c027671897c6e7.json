@@ -1,0 +1,12 @@
+{
+    "features": {
+        "genre_bota": "Celtis",
+        "espece": "australis",
+        "stadededeveloppement": "Arbre vieillissant",
+        "hauteurarbre": "de 10 m à 20 m",
+        "typenature": "Semi-libre",
+        "latitude": 45.1834942733,
+        "longitude": 5.7376317196
+    },
+    "label_correct": 2004.0
+}

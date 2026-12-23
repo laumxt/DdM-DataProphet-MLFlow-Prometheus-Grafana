@@ -1,0 +1,12 @@
+{
+    "features": {
+        "genre_bota": "Platanus",
+        "espece": "acerifolia",
+        "stadededeveloppement": "Arbre adulte",
+        "hauteurarbre": "de 10 m à 20 m",
+        "typenature": "Semi-libre",
+        "latitude": 45.1919818421,
+        "longitude": 5.715073873
+    },
+    "label_correct": 1970.0
+}
